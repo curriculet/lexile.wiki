@@ -124,27 +124,35 @@ A field that is not explained in the resources documentation that should be note
 The following are just some example queries to get you started on the right track.
 
 * Find a book by its ISBN:
+
 `\http://|api_url|/api/fab/2013-02-04/book/?format=json&ISBN=0743906608`
 
 * Find Books with a lexile measure between 600L and 800L:
+
 `\http://|api_url|/api/fab/2013-02-04/book/?lexile__lte=800&lexile__gte=600&format=json`
 
 * Find Books with an author where the name contains John:
+
 `\http://|api_url|/api/fab/2013-02-04/book/?author__contains=John&format=json`
 
 * Find Spanish language books with number of pages less than or equal to 30:
+
 `https://|api_url|/api/fab/2013-02-04/book/?language=Spanish&pages__lte=30&format=json`
 
 * Retrieve all the books:
+
 `\http://|api_url|/api/fab/2013-02-04/book/?format=json`
 
 * Retrieve all the books last updated on or after May 5th, 2013:
+
 `\http://|api_url|/api/fab/2013-02-04/book/?timestamp__gte=2013-04-05&format=json`
 
 * Get all categories:
+
 `https://|api_url|/api/fab/2013-02-04/category/?format=json`
 
 * Filter category to what you want by name:
+
 `https://|api_url|/api/fab/2013-02-04/category/?format=json&name__contains=Lifestyles`
 
 ## Resources
@@ -153,6 +161,7 @@ Resources are the objects you will pulling down when accessing the API.  There a
 ### Book Resource
 This is the resource you will likely be using most often.  This represents a book.
 
+```
 > Field                	Type     	Filter	Description
 > ISBN                 	string   	ALL	International Standard Book Number
 > booktype		string   	ALL	Booktype, e.g. Fiction
@@ -181,26 +190,26 @@ This is the resource you will likely be using most often.  This represents a boo
 > summary		 string		n/a	Summary of the book
 > title			string		ALL	Book Title
 > resource_uri		string		n/a	The resource url for accessing this resource directly
-
+```
 
 ## Category Resource
-
+```
 > Field			Type		Filter	Description
 > resource_uri		string		n/a	The resource url for accessing this resource directly
 > id			integer		n/a	ID
 > name			string		ALL	Category name
-
+```
 ## Serial Resource
 
 Each time a resource is created or modified, a serial on that type of resource is incremented and assigned to the modified resource. This Resource the value of the latest serial for every type of SequencedResource.
 
-
+```
 `Field			Type		Filter	Description`
 `serial			integer		n/a	Serial value of the latest update for this resource`
 `resource_uri		string		n/a	The resource url for accessing this resource directly`
 `id			integer		n/a	ID`
 `name			string		n/a	Name the sequence belongs to (e.g. "book").`
-
+```
 
  
 ## Filters
@@ -210,14 +219,14 @@ Filters are how you will search and limit your results when using the API.  Belo
 ` <field>__<filter>=<value>`
 
 
-
+```
 > Filter		Description
 > gt		greater than
 > gte		greater than or equal to
 > lt		less than
 > lte		less than or equal to
 > contains	contains the value 
-
+```
 
 **Important: Everything is case sensitive so make sure that you use the correct case. **
 
